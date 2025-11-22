@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Donate — Blood or Organ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Blood & Organ Availability</a>
+      <nav>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="blood.html" class="nav-link">Looking for Blood</a>
+        <a href="organ.html" class="nav-link">Looking for Organ</a>
+        <a href="donate.html" class="nav-link active">Donate</a>
+        <a href="centres.html" class="nav-link">Donation Centres</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="donate-panel">
+      <h1>Register to Donate</h1>
+
+      <label class="label-inline">I'm registering for:</label>
+      <select id="donationType" onchange="showForm()">
+        <option value="">-- Select --</option>
+        <option value="blood">Blood Donation</option>
+        <option value="organ">Organ Donation</option>
+      </select>
+
+      <!-- BLOOD FORM -->
+      <form id="bloodForm" class="form-card hidden" onsubmit="handleSubmit(event)">
+        <h2>Blood Donation</h2>
+
+        <label>Full name<input name="name" required></label>
+        <label>Age<input name="age" type="number" min="18" max="70" required></label>
+        <label>Phone<input name="phone" required></label>
+        <label>City<input name="city" required></label>
+        <label>Blood group
+          <select name="bloodGroup">
+            <option value="">Select</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option>
+            <option>AB+</option><option>AB-</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn btn-primary">Submit Blood Registration</button>
+      </form>
+
+      <!-- ORGAN FORM -->
+      <form id="organForm" class="form-card hidden" onsubmit="handleSubmit(event)">
+        <h2>Organ Donation</h2>
+
+        <label>Full name<input name="name" required></label>
+        <label>Age<input name="age" type="number" min="18" max="80" required></label>
+        <label>Phone<input name="phone" required></label>
+        <label>City<input name="city" required></label>
+
+        <label>Blood group
+          <select name="bloodGroup" required>
+            <option value="">Select</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option>
+            <option>AB+</option><option>AB-</option>
+          </select>
+        </label>
+
+        <fieldset class="reports">
+          <legend>Upload medical reports (PDF / JPG / PNG)</legend>
+          <label>HIV report<input type="file" name="report_hiv" accept=".pdf,.jpg,.jpeg,.png" required></label>
+          <label>Hepatitis B (HBV) report<input type="file" name="report_hbv" accept=".pdf,.jpg,.jpeg,.png" required></label>
+          <label>Hepatitis C (HCV) report<input type="file" name="report_hcv" accept=".pdf,.jpg,.jpeg,.png" required></label>
+          <label>Syphilis report<input type="file" name="report_syph" accept=".pdf,.jpg,.jpeg,.png" required></label>
+          <label>CMV report<input type="file" name="report_cmv" accept=".pdf,.jpg,.jpeg,.png" required></label>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary">Submit Organ Registration</button>
+      </form>
+
+      <div id="formMessage" class="form-message" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© <span id="year4"></span> Blood & Organ Availability</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

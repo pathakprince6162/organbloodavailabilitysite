@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Looking for Organ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Blood & Organ Availability</a>
+      <nav>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="blood.html" class="nav-link">Looking for Blood</a>
+        <a href="organ.html" class="nav-link active">Looking for Organ</a>
+        <a href="donate.html" class="nav-link">Donate</a>
+        <a href="centres.html" class="nav-link">Donation Centres</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="search-panel">
+      <h1>Search Organ Availability</h1>
+      <div class="form-row">
+        <select id="organ-type">
+          <option value="">All Organs</option>
+          <option value="kidney">Kidney</option>
+          <option value="liver">Liver</option>
+          <option value="heart">Heart</option>
+          <option value="lungs">Lungs</option>
+          <option value="cornea">Cornea</option>
+        </select>
+        <input id="organ-city" type="text" placeholder="City">
+        <button class="btn btn-primary" id="organ-search">Search</button>
+      </div>
+
+      <div id="organ-results" class="results-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© <span id="year3"></span> Blood & Organ Availability</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
